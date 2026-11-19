@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.5.1
-ARG TAG=7.0.23
+ARG TAG=7.1.0
 
 FROM islandora/nginx:${TAG}
 
@@ -20,9 +20,10 @@ EXPOSE 8000
 WORKDIR /var/www/matomo
 
 # Fail the build if TAG ships older PHP or nginx than the security fixes this image exists for:
-# PHP 8.4.27 (CVE-2026-109618, CVE-2026-109619) and nginx 1.30.6.
-RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.27", ">=") ? 0 : 1);' && \
-    [ "$(apk version -t "$(nginx -v 2>&1 | sed 's|.*/||')" 1.30.6)" != "<" ]
+# PHP 8.4.28 (19 Nov 2026 release: CVE-2026-126714, CVE-2026-115560, CVE-2026-129496, CVE-2026-129289,
+# CVE-2026-129291 and others) and nginx 1.30.7.
+RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.28", ">=") ? 0 : 1);' && \
+    [ "$(apk version -t "$(nginx -v 2>&1 | sed 's|.*/||')" 1.30.7)" != "<" ]
 
 # Composer require statements are for supporting the Extra Tools plugin (constraints from its composer.json).
 # --update-no-dev: Matomo's require-dev packages (php_codesniffer, xhprof, ...) don't belong in a production image.
